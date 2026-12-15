@@ -1,0 +1,30 @@
+* Complete differential ADC from the routed netlist, ASAP7 RVT, corner @CORNER@, @VDD@ V, @TC@ C
+* Three conversions: the offset calibration (start at 90 ns), then two results. The inputs step to
+* their second value at 470 ns, in the middle of the first result conversion.
+.lib @PDKDIR@/libs.tech/xyce/models/asap7.lib @CORNER@
+.include cells.spice
+.include sar_adc.spice
+.options device temp=@TC@
+vdd   vdd   0 @VDD@
+vref  vref  0 @VREF@
+vclk  clk   0 pulse(0 @VDD@ 10n 100p 100p 9.9n 20n)
+vrst  rst_n 0 pwl(0 0 45n 0 45.1n @VDD@)
+vstrt start 0 pwl(0 0 85n 0 85.1n @VDD@ 105n @VDD@ 105.1n 0 405n 0 405.1n @VDD@ 425n @VDD@ 425.1n 0 685n 0 685.1n @VDD@ 705n @VDD@ 705.1n 0)
+* 1 kOhm source resistance in front of each sampling switch
+vsp   vsp   0 pwl(0 @VP1@ 470n @VP1@ 471n @VP2@)
+vsn   vsn   0 pwl(0 @VN1@ 470n @VN1@ 471n @VN2@)
+rsp   vsp   vinp 1k
+rsn   vsn   vinn 1k
+xadc @PINS@ @TOP@
+* 10 TOhm from the two top plates to ground (0.07 pA). Without them Xyce reports a
+* numerically singular matrix every time the sampling switches are open.
+rfl1 @PRE@:u_afe.vp 0 1e13
+rfl2 @PRE@:u_afe.vn 0 1e13
+.tran 20p 1100n @NOOP@
+@SAMP1@
+@SAMP2@
+.options output initial_interval=0.2n
+* above 10000 unknowns this Xyce build leaves its direct solver for an iterative one that crawls here
+.options linsol type=klu
+.print tran format=csv v(clk) v(start) v(eoc) v(dout) v(@PRE@:u_afe.vp) v(@PRE@:u_afe.vn) v(vinp) v(vinn) v(@DPRE@data_9) v(@DPRE@data_8) v(@DPRE@data_7) v(@DPRE@data_6) v(@DPRE@data_5) v(@DPRE@data_4) v(@DPRE@data_3) v(@DPRE@data_2) v(@DPRE@data_1) v(@DPRE@data_0)
+.end

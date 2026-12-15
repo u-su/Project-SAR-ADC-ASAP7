@@ -1,0 +1,32 @@
+[timestart] 0
+[size] 1680 980
+[pos] -1 -1
+*-18.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 220
+[signals_width] 330
+[sst_expanded] 1
+@28
+tb.clk
+tb.rst_n
+tb.start
+@24
+tb.dut.u_logic.state[2:0]
+@28
+tb.dut.u_logic.samp
+tb.dut.u_logic.sampn
+tb.dut.u_logic.sampc
+tb.dut.u_logic.cmp_clk
+@24
+tb.dut.u_logic.idx[3:0]
+tb.dut.u_logic.ap[8:0]
+tb.dut.u_logic.zn[8:1]
+tb.dut.u_logic.an[8:0]
+tb.dut.u_logic.zp[8:1]
+@28
+tb.dut.u_afe.cmp
+@24
+tb.dut.u_logic.off[7:0]
+tb.data[9:0]
+@28
+tb.eoc
+tb.dout

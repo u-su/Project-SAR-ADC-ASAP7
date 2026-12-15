@@ -1,0 +1,3 @@
+input at code position 146.5, then 878.5 from 470 ns; simulated to 1100 ns, 2 conversions
+  conversion 1: code 146, serial 146, ideal 146 (error +0 LSB), eoc at 610 ns, input -499.71 mV, sampling error -0.143 mV, final top plates 349 / 350 mV
+  conversion 2: code 878, serial 878, ideal 878 (error +0 LSB), eoc at 890 ns, input +501.07 mV, sampling error +0.241 mV, final top plates 349 / 350 mV
